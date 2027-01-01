@@ -3,7 +3,7 @@
  * One row per browser; sending again replaces the earlier row.
  * The public results view never includes district, connection or written answers.
  * Requests to raze or keep buildings are public by block only, never by lot.
- * The five District-owned sites are the exception: choices there are public by site.
+ * The three District-owned sites are the exception: choices there are public by site.
  */
 const SHEET = 'Responses';
 const HEAD = ['id', 'received', 'language', 'view_of_draft', 'priorities', 'block_needs', 'district', 'connection', 'plan_json'];
