@@ -40,3 +40,14 @@ The Results tab on the public page shows totals, map requests and priorities. Re
 
 ## Data sources
 DC GIS: property lots, 2023 building footprints, 3D building heights, address points, zoning, parks, ANC and SMD boundaries, roadway blocks. DC Office of Planning: 2021 map in place types (October 2025), draft DC 2050 Future Land Use Map and change areas (March 17, 2026), spring 2026 workshop boards. U.S. Census Bureau: 2020 blocks. Retrieved January 1, 2027.
+
+## Street view and the wider map
+
+- `street.js` draws the street-level view with three.js 0.160.1 (MIT, loaded from jsDelivr only when someone opens it).
+- `area.json` holds the surroundings: about 15,800 buildings, streets, parks, ANC boundaries, and the 2021 and OP draft land use maps for the area from about Shaw and U Street to Petworth and from Adams Morgan to Howard University.
+- `street.json` holds about 18,700 street trees, 7,500 active street lights and the paved areas.
+
+Source: DC Open Data (CC BY 4.0), January 2027, and OP's draft map service. Positions and heights were simplified.
+Building heights, street trees, lights and paved areas come from those records. Sidewalks are drawn as a strip along each road.
+Windows, doors, bays, awnings and colors are illustrations, drawn by rule. Land is drawn flat.
+Changes to a plan only work on lots inside ANC 1A.
