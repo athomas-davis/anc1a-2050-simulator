@@ -44,7 +44,7 @@ DC GIS: property lots, 2023 building footprints, 3D building heights, address po
 
 ## District-owned land
 
-The three sites are in `DIST` in `index.html`. Each is District-owned, has no homes today, and has a building that uses under 40% of the space the draft map allows. Sites rebuilt since 2023 or under construction (Tubman Elementary, 1338 Park Road), Metro entrances, parks and leftover strips are left out. The Engine 11 fire station and the Hiatt Place school field also have room, and were left out by choice. `DIST` names lots by position, so never reorder `lots.json`.
+The three sites are in `DIST` in `index.html`. Each is District-owned, has no homes today, and has a building that uses under 40% of the space the draft map allows. Sites rebuilt since 2023 or under construction (Tubman Elementary, 1338 Park Road), Metro entrances, parks and leftover strips are left out. `DIST` names lots by position, so never reorder `lots.json`.
 
 - A choice is saved as an ordinary plan change with a site tag (`d`). Homes above a public use are `mix` buildings with `pu: 1`.
 - Homes chosen there count in "Your plan" only. The 2021 map and OP draft counts never include District land.
