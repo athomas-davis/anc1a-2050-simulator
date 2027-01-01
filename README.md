@@ -7,7 +7,7 @@ A planning simulator for ANC 1A. Residents compare the 2021 Future Land Use Map 
 - **Raze or keep:** clear one lot, several lots, a block or a square, then choose what replaces it. Or mark buildings to keep as they are.
 - **Build:** nine building types, including added floors, courtyard apartments and offices. Set stories, home size, kind of homes, affordable share, right to return and upper-floor step-backs.
 - **Places:** parks, green or car-free streets, bike and bus lanes, libraries, child care, clinics and groceries.
-- **Explore:** color the map by land use, homes, park access, or vacant and public land. Run growth to 2050 at three speeds and check shadows.
+- **Explore:** color the map by land use, homes, park access, vacant and public land, or lots likely to change. Run growth to 2050 at three speeds and check shadows.
 - **Send and share:** send the plan to ANC 1A, copy a link to it or save a picture of the map.
 
 ## Put it online for the public
@@ -63,13 +63,22 @@ ANC 1A and 8,245 of 15,830 in the wider area. Buildings without a record use a t
 - Illustrated: brick color, paint, windows, doors, porches, bays, cornices, shop signs, hedges, and the exact shape of each tree.
   They are drawn to suit the age and type on record. They are not a survey of any one building.
 
-## Buildings and trees in the street view
+## New homes on lots likely to change
 
-`history.json` holds, for each building: year built, stories, front material, roof type, building type, a number shared by
-buildings put up under the same permit, and (ANC 1A only) the architect and builder. It comes from the DC Office of
-Planning's **DC HistoryQuest** building records, matched to the map by footprint overlap: 2,229 of 2,278 main buildings in
-ANC 1A and 8,245 of 15,830 in the wider area. Buildings without a record use a typical age and type.
+One count, shown for the 2021 map, OP's draft and the resident's own plan. `check()` in `index.html` decides each lot, and the
+growth view and the 2050 figures use the same lots, so they can never add up to more than the count.
 
-- From records: footprint, height, year, stories, front material, roof type, which houses were built as a set, tree location and height.
-- Illustrated: brick color, paint, windows, doors, porches, bays, cornices, shop signs, hedges, and the exact shape of each tree.
-  They are drawn to suit the age and type on record. They are not a survey of any one building.
+- **Allowed floor space:** lot area × 65% × the place type's typical stories (six at most on lots under 460 m²).
+- **Likely to change:** today's building uses less than about 42% of that (`CUT = 2.4`). The page says "about 40%" and shows what
+  a 30% and a 50% line would give, because the choice moves the total a great deal.
+- **New homes:** floor space × 85% ÷ 75 m² a home, with ground-floor shops in center place types, minus the homes there now.
+- **Left out:** parks, District-owned land, landmarks, the Meridian Hill Historic District, churches and schools, buildings with
+  20 or more homes, Columbia Heights Village, lots under 90 m², and sites built since 2023 or under construction.
+- **By 2050:** the pace is set so that OP's draft yields 1A's even share of the 7,200 households OP expects in Ward 1.
+
+Lot flags in `lots.json` (10th value): `v` vacant, `g` District land, `h` landmark, `i` institution, `p` park, `d` historic district,
+`b` already built on, `c` under construction, `k` part of a large apartment complex. Never reorder the lots: saved plans refer to them by position.
+
+About 20 buildings that are newer than the city's 2023 footprints were traced from DC's spring 2025 aerial photo. They include
+The Faircliff, NOVEL 14th Street, Carl F. West Estates (1370 Harvard) and Harvard Court (1425 Harvard, under construction).
+Their homes come from DC address records, or the developer for Harvard Court. Their shapes and heights are approximate.
