@@ -1,4 +1,4 @@
-# Shape 1A by 2050
+# Columbia Heights 2050
 
 A planning simulator for ANC 1A. Residents compare the 2021 Future Land Use Map with the Office of Planning's March 2026 DC 2050 draft, redraw it, raze and rebuild, and send their plan to the Commission.
 

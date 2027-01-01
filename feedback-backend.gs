@@ -1,5 +1,5 @@
 /**
- * Feedback store for "Shape 1A by 2050". Lives inside a Google Sheet.
+ * Feedback store for "Columbia Heights 2050". Lives inside a Google Sheet.
  * One row per browser; sending again replaces the earlier row.
  * The public results view never includes district, connection or written answers.
  * Requests to raze or keep buildings are public by block only, never by lot.
