@@ -1,6 +1,14 @@
 # Shape 1A by 2050
 
-A planning simulator for ANC 1A. Residents compare the 2021 Future Land Use Map with the Office of Planning's March 2026 DC 2050 draft, change place types, add housing and green space, and send their plan to the Commission.
+A planning simulator for ANC 1A. Residents compare the 2021 Future Land Use Map with the Office of Planning's March 2026 DC 2050 draft, redraw it, raze and rebuild, and send their plan to the Commission.
+
+## What people can do
+- **Map:** change the place type of a block, a street or a city square.
+- **Raze or keep:** clear one lot, several lots, a block or a square, then choose what replaces it. Or mark buildings to keep as they are.
+- **Build:** nine building types, including added floors, courtyard apartments and offices. Set stories, home size, kind of homes, affordable share, right to return and upper-floor step-backs.
+- **Places:** parks, green or car-free streets, bike and bus lanes, libraries, child care, clinics and groceries.
+- **Explore:** color the map by land use, homes, park access, or vacant and public land. Run growth to 2050 at three speeds and check shadows.
+- **Send and share:** send the plan to ANC 1A, copy a link to it or save a picture of the map.
 
 ## Put it online for the public
 
@@ -22,7 +30,7 @@ In this repository open Settings, then Pages. Under "Build and deployment" choos
 Send one response, check that it appears as a row in the sheet, then delete that row.
 
 ## What is public
-The Results tab on the public page shows totals, map requests and priorities. Written comments, district and connection appear only in the sheet. The page asks for no name or email.
+The Results tab on the public page shows totals, map requests and priorities. Requests to raze or keep buildings are listed by block only. Written comments, district and connection appear only in the sheet. The page asks for no name or email.
 
 ## Limits to know
 - Anyone with the link can respond, and someone could respond again from another browser. Treat results as input, not a representative survey.

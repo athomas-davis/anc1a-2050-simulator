@@ -2,6 +2,7 @@
  * Feedback store for "Shape 1A by 2050". Lives inside a Google Sheet.
  * One row per browser; sending again replaces the earlier row.
  * The public results view never includes district, connection or written answers.
+ * Requests to raze or keep buildings are public by block only, never by lot.
  */
 const SHEET = 'Responses';
 const HEAD = ['id', 'received', 'language', 'view_of_draft', 'priorities', 'block_needs', 'district', 'connection', 'plan_json'];
@@ -23,7 +24,7 @@ function doPost(e) {
     if (!e.postData || e.postData.contents.length > 45000) return out_({ ok: false, error: 'size' });
     const d = JSON.parse(e.postData.contents);
     if (!/^[\w.-]{6,64}$/.test(d.id || '')) return out_({ ok: false, error: 'id' });
-    const ops = (Array.isArray(d.ops) ? d.ops : []).slice(0, 150).filter(o => o && ['pt', 'b', 'g', 'c'].includes(o.k));
+    const ops = (Array.isArray(d.ops) ? d.ops : []).slice(0, 150).filter(o => o && ['pt', 'b', 'g', 'c', 'x', 'h'].includes(o.k));
     const plan = JSON.stringify(ops);
     const draft = Number(d.draft) >= 1 && Number(d.draft) <= 5 ? Math.round(Number(d.draft)) : '';
     const row = ["'" + d.id, new Date(), d.lang === 'es' ? 'es' : 'en', draft,
@@ -44,7 +45,8 @@ function doGet() {
   const s = sheet_(), n = s.getLastRow();
   if (n < 2) return out_({ rows: [] });
   const rows = s.getRange(2, 1, n - 1, HEAD.length).getValues().map(r => {
-    let ops = []; try { ops = JSON.parse(r[8]).filter(o => o.k !== 'c'); } catch (e) {}
+    let ops = []; try { ops = JSON.parse(r[8]).filter(o => o.k !== 'c')
+      .map(o => o.k === 'x' || o.k === 'h' ? { k: o.k, n: o.n, c: (o.ls || []).length } : o); } catch (e) {}
     return { draft: Number(r[3]) || 0, pri: String(r[4]).split(', ').filter(String), ops: ops };
   });
   return out_({ rows: rows });
