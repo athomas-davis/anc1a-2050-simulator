@@ -7,6 +7,7 @@ A planning simulator for ANC 1A. Residents compare the 2021 Future Land Use Map 
 - **Raze or keep:** clear one lot, several lots, a block or a square, then choose what replaces it. Or mark buildings to keep as they are.
 - **Build:** nine building types, including added floors, courtyard apartments and offices. Set stories, home size, kind of homes, affordable share, right to return and upper-floor step-backs.
 - **Places:** parks, green or car-free streets, bike and bus lanes, libraries, child care, clinics and groceries.
+- **District land:** choose what happens on five District-owned sites: keep, homes above a public use, homes only, a new public building, or a park.
 - **Explore:** color the map by land use, homes, park access, vacant and public land, or lots likely to change. Run growth to 2050 at three speeds and check shadows.
 - **Send and share:** send the plan to ANC 1A, copy a link to it or save a picture of the map.
 
@@ -30,7 +31,7 @@ In this repository open Settings, then Pages. Under "Build and deployment" choos
 Send one response, check that it appears as a row in the sheet, then delete that row.
 
 ## What is public
-The Results tab on the public page shows totals, map requests and priorities. Requests to raze or keep buildings are listed by block only. Written comments, district and connection appear only in the sheet. The page asks for no name or email.
+The Results tab on the public page shows totals, map requests and priorities. Requests to raze or keep buildings are listed by block only. Choices for the five District-owned sites are listed by site. Written comments, district and connection appear only in the sheet. The page asks for no name or email.
 
 ## Limits to know
 - Anyone with the link can respond, and someone could respond again from another browser. Treat results as input, not a representative survey.
@@ -40,6 +41,14 @@ The Results tab on the public page shows totals, map requests and priorities. Re
 
 ## Data sources
 DC GIS: property lots, 2023 building footprints, 3D building heights, address points, zoning, parks, ANC and SMD boundaries, roadway blocks. DC Office of Planning: 2021 map in place types (October 2025), draft DC 2050 Future Land Use Map and change areas (March 17, 2026), spring 2026 workshop boards. U.S. Census Bureau: 2020 blocks. Retrieved January 1, 2027.
+
+## District-owned land
+
+The five sites are in `DIST` in `index.html`. Each is District-owned, has no homes today, and has a building that uses under 40% of the space the draft map allows. Sites rebuilt since 2023 or under construction (Tubman Elementary, 1338 Park Road), Metro entrances, parks and leftover strips are left out. `DIST` names lots by position, so never reorder `lots.json`.
+
+- A choice is saved as an ordinary plan change with a site tag (`d`). Homes above a public use are `mix` buildings with `pu: 1`.
+- Homes chosen there count in "Your plan" only. The 2021 map and OP draft counts never include District land.
+- Affordable homes start at 30%, the share D.C. Code § 10-801 sets for District land within half a mile of Metro when 10 or more homes are built. Residents can pick 50% or 100%.
 
 ## Street view and the wider map
 

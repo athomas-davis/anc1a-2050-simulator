@@ -3,6 +3,7 @@
  * One row per browser; sending again replaces the earlier row.
  * The public results view never includes district, connection or written answers.
  * Requests to raze or keep buildings are public by block only, never by lot.
+ * The five District-owned sites are the exception: choices there are public by site.
  */
 const SHEET = 'Responses';
 const HEAD = ['id', 'received', 'language', 'view_of_draft', 'priorities', 'block_needs', 'district', 'connection', 'plan_json'];
@@ -46,7 +47,7 @@ function doGet() {
   if (n < 2) return out_({ rows: [] });
   const rows = s.getRange(2, 1, n - 1, HEAD.length).getValues().map(r => {
     let ops = []; try { ops = JSON.parse(r[8]).filter(o => o.k !== 'c')
-      .map(o => o.k === 'x' || o.k === 'h' ? { k: o.k, n: o.n, c: (o.ls || []).length } : o); } catch (e) {}
+      .map(o => o.k === 'x' || o.k === 'h' ? Object.assign({ k: o.k, n: o.n, c: (o.ls || []).length }, o.d ? { d: o.d } : {}) : o); } catch (e) {}
     return { draft: Number(r[3]) || 0, pri: String(r[4]).split(', ').filter(String), ops: ops };
   });
   return out_({ rows: rows });
