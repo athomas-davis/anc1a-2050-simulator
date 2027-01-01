@@ -43,9 +43,12 @@ DC GIS: property lots, 2023 building footprints, 3D building heights, address po
 
 ## Street view and the wider map
 
+**Street view is switched off for now.** Its buttons are hidden, and `street.js` and `street.json` are not loaded. To bring it back, open `config.js` and change `streetView: false` to `streetView: true`. Older plan links and codes work either way.
+
 - `street.js` draws the street-level view with three.js 0.160.1 (MIT, loaded from jsDelivr only when someone opens it).
 - `area.json` holds the surroundings: about 15,800 buildings, streets, parks, ANC boundaries, and the 2021 and OP draft land use maps for the area from about Shaw and U Street to Petworth and from Adams Morgan to Howard University.
-- `street.json` holds about 18,700 street trees, 7,500 active street lights and the paved areas.
+- `street.json` holds about 18,700 street trees, 7,500 active street lights and the paved areas, for the street view.
+- `trees.json` holds the same street trees alone. The map loads it while the street view is off.
 
 Source: DC Open Data (CC BY 4.0), January 2027, and OP's draft map service. Positions and heights were simplified.
 Building heights, street trees, lights and paved areas come from those records. Sidewalks are drawn as a strip along each road.
