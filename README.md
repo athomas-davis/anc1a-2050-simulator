@@ -51,3 +51,25 @@ Source: DC Open Data (CC BY 4.0), January 2027, and OP's draft map service. Posi
 Building heights, street trees, lights and paved areas come from those records. Sidewalks are drawn as a strip along each road.
 Windows, doors, bays, awnings and colors are illustrations, drawn by rule. Land is drawn flat.
 Changes to a plan only work on lots inside ANC 1A.
+
+## Buildings and trees in the street view
+
+`history.json` holds, for each building: year built, stories, front material, roof type, building type, a number shared by
+buildings put up under the same permit, and (ANC 1A only) the architect and builder. It comes from the DC Office of
+Planning's **DC HistoryQuest** building records, matched to the map by footprint overlap: 2,229 of 2,278 main buildings in
+ANC 1A and 8,245 of 15,830 in the wider area. Buildings without a record use a typical age and type.
+
+- From records: footprint, height, year, stories, front material, roof type, which houses were built as a set, tree location and height.
+- Illustrated: brick color, paint, windows, doors, porches, bays, cornices, shop signs, hedges, and the exact shape of each tree.
+  They are drawn to suit the age and type on record. They are not a survey of any one building.
+
+## Buildings and trees in the street view
+
+`history.json` holds, for each building: year built, stories, front material, roof type, building type, a number shared by
+buildings put up under the same permit, and (ANC 1A only) the architect and builder. It comes from the DC Office of
+Planning's **DC HistoryQuest** building records, matched to the map by footprint overlap: 2,229 of 2,278 main buildings in
+ANC 1A and 8,245 of 15,830 in the wider area. Buildings without a record use a typical age and type.
+
+- From records: footprint, height, year, stories, front material, roof type, which houses were built as a set, tree location and height.
+- Illustrated: brick color, paint, windows, doors, porches, bays, cornices, shop signs, hedges, and the exact shape of each tree.
+  They are drawn to suit the age and type on record. They are not a survey of any one building.
